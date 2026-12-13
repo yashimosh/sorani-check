@@ -7,6 +7,10 @@ updates:
       interval: monthly
     cooldown:
       default-days: 90
+    ignore:
+      # mcp 2.x changed the server API; moving to it is a code change, not a bump
+      - dependency-name: mcp
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
