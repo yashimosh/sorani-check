@@ -1,0 +1,6 @@
+sorani-check
+Copyright 2026 Yashar Mahmoudi
+
+The corpus is not included. `sorani-check setup` downloads FineWeb-2 (HuggingFaceFW/fineweb-2,
+subset ckb_Arab) from Hugging Face. FineWeb-2 is released under the Open Data Commons Attribution
+License (ODC-By) v1.0 and is subject to Common Crawl's terms of use.

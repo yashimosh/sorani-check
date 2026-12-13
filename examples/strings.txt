@@ -1,0 +1,6 @@
+# One string per line. Try: sorani-check scan examples/strings.txt (with the full corpus only the last line is flagged: "کاتێکی گەورەیە" is an English idiom)
+بەخێربێیت
+زۆر سوپاس بۆ هاوکاریتان
+خۆشحاڵم بە ناسینت
+خۆشحاڵ بووم بە ناسینت
+ئەمە کاتێکی گەورەیە بۆ دەستپێکردن
