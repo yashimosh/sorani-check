@@ -8,7 +8,7 @@ updates:
     cooldown:
       default-days: 90
     ignore:
-      # mcp 2.x changed the server API; moving to it is a code change, not a bump
+      # mcp 2.x is a new major version not yet tested with this code; move to it by hand
       - dependency-name: mcp
         update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
