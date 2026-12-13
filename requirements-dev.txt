@@ -1,4 +1,4 @@
 # Exact versions CI tests against (each at least 3 months old on 2026-12-13).
-mcp==1.30.0
+mcp==2.3.0
 pyarrow==25.0.1
 pytest==9.1.1
