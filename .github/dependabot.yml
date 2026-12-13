@@ -1,10 +1,15 @@
 version: 2
+# Only suggest versions that have been out for at least 90 days.
 updates:
   - package-ecosystem: pip
     directory: /
     schedule:
       interval: monthly
+    cooldown:
+      default-days: 90
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
+    cooldown:
+      default-days: 90
