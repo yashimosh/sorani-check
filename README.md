@@ -34,9 +34,11 @@ No API keys, no account, nothing leaves your machine after the one-time download
 Requires Python 3.10+.
 
 ```bash
-pipx install git+https://github.com/yashimosh/sorani-check      # or: uv tool install git+https://github.com/yashimosh/sorani-check
+pipx install git+https://github.com/yashimosh/sorani-check@v0.1.0   # or: uv tool install git+https://github.com/yashimosh/sorani-check@v0.1.0
 sorani-check setup             # once: downloads the corpus (~820 MB) and builds the database (~3.3 GB)
 ```
+
+A wheel is also attached to each [GitHub release](https://github.com/yashimosh/sorani-check/releases).
 
 `setup` takes about 10-20 minutes for the full corpus, most of it building the index. To try it first in under a minute, use the 9 MB sample (about 6,000 pages; counts are much smaller):
 
