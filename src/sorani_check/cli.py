@@ -119,8 +119,9 @@ def cmd_mcp(args):
 
 def main(argv=None):
     common = argparse.ArgumentParser(add_help=False)
-    common.add_argument("--db", default=default_db(), help="database path (default: %(default)s; env SORANI_CHECK_DB)")
-    common.add_argument("--json", action="store_true", help="machine-readable output")
+    common.add_argument("--db", default=argparse.SUPPRESS,
+                        help="database path (default: ~/.local/share/sorani-check/sorani.db; env SORANI_CHECK_DB)")
+    common.add_argument("--json", action="store_true", default=argparse.SUPPRESS, help="machine-readable output")
 
     p = argparse.ArgumentParser(prog="sorani-check", parents=[common], epilog=EPILOG,
                                 formatter_class=argparse.RawDescriptionHelpFormatter,
@@ -159,7 +160,8 @@ def main(argv=None):
     sub.add_parser("mcp", parents=[common], help="run as an MCP server over stdio").set_defaults(fn=cmd_mcp)
 
     args = p.parse_args(argv)
-    args.db = os.path.expanduser(args.db)
+    args.db = os.path.expanduser(getattr(args, "db", None) or default_db())
+    args.json = getattr(args, "json", False)
     args.fn(args)
 
 

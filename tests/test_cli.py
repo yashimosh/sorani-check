@@ -67,3 +67,18 @@ def test_mcp_missing_db(tmp_path):
     srv = make_server(str(tmp_path / "none.db"))
     r = _structured(asyncio.run(srv.call_tool("sorani_check", {"text": "هەوا"})))
     assert "sorani-check setup" in r["error"]
+
+
+def test_cli_global_options_before_command(db, capsys):
+    out = json.loads(run(capsys, "--db", db, "--json", "attest", "قەدەمت", "خێر", "بێت"))
+    assert out["count"] == 2
+
+
+def test_cli_options_after_command(db, capsys):
+    out = json.loads(run(capsys, "attest", "--json", "--db", db, "قەدەمت", "خێر", "بێت"))
+    assert out["count"] == 2
+
+
+def test_cli_usage_default_n(db, capsys):
+    out = json.loads(run(capsys, "usage", "--db", db, "--json", "هەوا"))
+    assert out["count"] == 3 and len(out["examples"]) == 3
